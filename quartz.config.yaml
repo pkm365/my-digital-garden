@@ -9,7 +9,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: www.pkm365.com
+  baseUrl: being.pkm365.com
   ignorePatterns:
     - private
     - templates
@@ -230,7 +230,7 @@ plugins:
         category: Announcements
         categoryId: DIC_kwDOO4KXWc4Crkg1
         lang: zh-CN
-        themeUrl: "https://www.pkm365.com/static/giscus"
+        themeUrl: "https://being.pkm365.com/static/giscus"
         lightTheme: light
         darkTheme: dark
     layout:

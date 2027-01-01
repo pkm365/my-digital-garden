@@ -1,0 +1,34 @@
+filters:
+  and:
+    - file.inFolder("becoming")
+    - type == "log"
+properties:
+  file.name:
+    displayName: 记录
+  date:
+    displayName: 日期
+  mood:
+    displayName: 心情
+  summary:
+    displayName: 摘要
+views:
+  - type: list
+    name: 列表
+    order:
+      - file.name
+      - date
+      - mood
+      - summary
+    sort:
+      - property: date
+        direction: DESC
+  - type: table
+    name: 表格
+    order:
+      - date
+      - file.name
+      - mood
+      - summary
+    sort:
+      - property: date
+        direction: DESC

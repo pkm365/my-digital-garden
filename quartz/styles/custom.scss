@@ -422,3 +422,68 @@ body {
 .explorer .explorer-content ul li > a {
   font-size: 0.95rem;
 }
+
+/* --- 首页：轻松的个人记录风格 (personal site v1) --- */
+.becoming-hero {
+  padding: 2.2rem 0 0.6rem 0;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.becoming-kicker {
+  margin: 0 0 0.4rem 0;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--gray);
+}
+
+.becoming-title {
+  margin: 0 0 0.8rem 0;
+  font-size: 2.4rem;
+  line-height: 1.25;
+}
+
+.becoming-lead {
+  margin: 0.3rem 0;
+  font-size: 1.12rem;
+  line-height: 1.8;
+  color: var(--darkgray);
+}
+
+.becoming-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.2rem 0 2rem 0;
+}
+
+.becoming-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px dashed var(--gray);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--secondary) 14%, transparent);
+}
+
+.becoming-stat-label {
+  font-size: 0.85rem;
+  color: var(--darkgray);
+  opacity: 0.75;
+}
+
+.becoming-stat-value {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+@media (max-width: 600px) {
+  .becoming-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .becoming-title {
+    font-size: 2rem;
+  }
+}
