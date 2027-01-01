@@ -23,8 +23,9 @@ cd my-digital-garden
 npm install
 ```
 
-3. 启动开发服务器
+3. 安装插件并启动开发服务器
 ```bash
+npx quartz plugin install
 npx quartz build --serve
 ```
 
@@ -41,7 +42,7 @@ npx quartz build --serve
 
 本项目自动部署到 Cloudflare Pages，每次提交到 main 分支都会触发自动构建和部署。
 
-- **构建命令**: `npx quartz build`
+- **构建命令**: `npx quartz plugin install && npx quartz build`（Quartz v5 需要先安装插件；`npx quartz build` 在缺少插件时也会自动安装）
 - **输出目录**: `public`
 
 ## 📁 项目结构
@@ -57,7 +58,7 @@ my-digital-garden/
 
 ## 🛠️ 技术栈
 
-- **静态站点生成器**: [Quartz v4](https://quartz.jzhao.xyz/)
+- **静态站点生成器**: [Quartz v5](https://quartz.jzhao.xyz/)
 - **内容格式**: Markdown + frontmatter
 - **托管平台**: Cloudflare Pages
 - **开发语言**: TypeScript + React (Preact)
