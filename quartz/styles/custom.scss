@@ -424,7 +424,7 @@ body[data-slug="index"] article .el-p > p {
   background: none !important;
   font-family: var(--being-mono);
   font-size: 0 !important;
-  color: var(--gray);
+  color: var(--being-muted);
   border-bottom: none;
 }
 
@@ -432,7 +432,7 @@ body[data-slug="index"] article .el-p > p {
   content: "打开全屏手绘 →";
   font-size: 0.76rem;
   letter-spacing: 0.06em;
-  color: var(--gray);
+  color: var(--secondary);
 }
 
 .transclude a.transclude-src:hover::after {
@@ -915,4 +915,15 @@ footer a:hover {
 /* Canvas file cards: the embedded note repeats its own title as a big heading; the card label already names it */
 .canvas-node-file .canvas-embed-content h1 {
   display: none !important;
+}
+
+
+/* Canvas page: plain warm paper instead of the plugin dot grid; cards never show scrollbars */
+.canvas-container {
+  background-image: none !important;
+}
+
+.canvas-node-content {
+  overflow: hidden !important;
+  scrollbar-width: none;
 }
