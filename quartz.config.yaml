@@ -2,7 +2,7 @@
 # Template: obsidian
 # Optimized for Obsidian vaults with full OFM support and shortest link resolution.
 configuration:
-  pageTitle: "🌱Kejia's Digital Garden"
+  pageTitle: "Being"
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -18,30 +18,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
-      code: IBM Plex Mono
+      header: Newsreader
+      body: Inter
+      code: JetBrains Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#A6E3A1"
-        tertiary: "#A6E3A1"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#FBF9F5"
+        lightgray: "#E6E0D4"
+        gray: "#9A9287"
+        darkgray: "#2E2A26"
+        dark: "#171513"
+        secondary: "#2D5A43"
+        tertiary: "#B86B35"
+        highlight: "rgba(45, 90, 67, 0.08)"
+        textHighlight: "rgba(217, 160, 91, 0.25)"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#A6E3A1"
-        tertiary: "#A6E3A1"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#141311"
+        lightgray: "#2B2824"
+        gray: "#7A746C"
+        darkgray: "#D8D3CA"
+        dark: "#F5F2EB"
+        secondary: "#7EC49A"
+        tertiary: "#E09A67"
+        highlight: "rgba(126, 196, 154, 0.12)"
+        textHighlight: "rgba(224, 154, 103, 0.22)"
   links:
     markdownLinkResolution: shortest
     # disableBrokenWikilinks: true  # Set false to stop adding a "broken" CSS class to internal links whose target does not exist.
@@ -279,7 +279,7 @@ plugins:
     enabled: true
     options:
       enableInteraction: true
-      darkMode: auto
+      darkMode: light
       exportPadding: 20
     order: 50
 layout:

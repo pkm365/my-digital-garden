@@ -6,7 +6,7 @@
       "x": -40,
       "y": -200,
       "width": 1880,
-      "height": 680,
+      "height": 625,
       "label": "一人公司与思考主线：从日常记录到对外交付"
     },
     {
@@ -51,39 +51,39 @@
     },
     {
       "id": "f1",
-      "type": "file",
-      "file": "becoming/2027-01-01 启动五年个人实验.md",
+      "type": "text",
       "x": 0,
-      "y": 280,
+      "y": 300,
       "width": 360,
-      "height": 230
+      "height": 165,
+      "text": "**[2027-01-01 启动五年个人实验](becoming/2027-01-01-启动五年个人实验)**\n\n五年实验的起点：记录行动，也记录犹豫。"
     },
     {
       "id": "f2",
-      "type": "file",
-      "file": "becoming/用 Quartz v5 搭一个带手绘感的个人站.md",
+      "type": "text",
       "x": 480,
-      "y": 280,
+      "y": 300,
       "width": 360,
-      "height": 230
+      "height": 165,
+      "text": "**[用 Quartz v5 搭一个带手绘感的个人站](becoming/用-quartz-v5-搭一个带手绘感的个人站)**\n\n这个网站的起步版本，手绘地图、清单和白板都在这里。"
     },
     {
       "id": "f3",
-      "type": "file",
-      "file": "becoming/一个人 + AI 的工作流小实验.md",
+      "type": "text",
       "x": 960,
-      "y": 280,
+      "y": 300,
       "width": 360,
-      "height": 230
+      "height": 165,
+      "text": "**[一个人 + AI 的工作流小实验](becoming/一个人-+-ai-的工作流小实验)**\n\n一个人配合 AI，从想法做到交付。"
     },
     {
       "id": "f4",
-      "type": "file",
-      "file": "becoming/制造业现场问题的 AI 拆解笔记.md",
+      "type": "text",
       "x": 1440,
-      "y": 280,
+      "y": 300,
       "width": 360,
-      "height": 230
+      "height": 165,
+      "text": "**[制造业现场问题的 AI 拆解笔记](becoming/制造业现场问题的-ai-拆解笔记)**\n\n看看 AI 能帮现场解决哪些问题。"
     },
     {
       "id": "n5",
