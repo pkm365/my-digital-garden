@@ -2,19 +2,23 @@
 
 /**
  * Layout breakpoints
- * $mobile: screen width below this value will use mobile styles
- * $desktop: screen width above this value will use desktop styles
- * Screen width between $mobile and $desktop width will use the tablet layout.
+ * $mobile: screen widths up to and including this value use mobile styles
+ * $desktop: screen widths above this value use desktop styles
+ * Screen widths above $mobile, up to and including $desktop, use the tablet layout.
  * assuming mobile < desktop
+ *
+ * The three queries don't overlap: at exactly 800px or 1200px only one layout applies
+ * (jackyzha0/quartz#2766). Plugins' own `(max-width: 800px)` rules match $mobile. The range
+ * syntax is lowered for older browsers when the stylesheet is built (lightningcss).
  */
 $breakpoints: (
   mobile: 800px,
   desktop: 1200px,
 );
 
-$mobile: "(max-width: #{map.get($breakpoints, mobile)})";
-$tablet: "(min-width: #{map.get($breakpoints, mobile)}) and (max-width: #{map.get($breakpoints, desktop)})";
-$desktop: "(min-width: #{map.get($breakpoints, desktop)})";
+$mobile: "(width <= #{map.get($breakpoints, mobile)})";
+$tablet: "(#{map.get($breakpoints, mobile)} < width <= #{map.get($breakpoints, desktop)})";
+$desktop: "(width > #{map.get($breakpoints, desktop)})";
 
 $pageWidth: 1000px;
 $sidePanelWidth: 320px; //380px;
@@ -23,31 +27,12 @@ $boldWeight: 700;
 $semiBoldWeight: 600;
 $normalWeight: 400;
 
-// Fonts
-$fontFamily: "Inter", sans-serif;
-$codeFontFamily: "Source Code Pro", "ui-monospace", "SFMono-Regular", Menlo, Monaco, Consolas,
-  "Liberation Mono", "Courier New", monospace;
-
-// Colors
-$light: #f8f8f8;
-$dark: #1e1e1e;
-$secondary: #565656;
-$tertiary: #a6a6a6;
-$highlight: rgba(187, 237, 110, 0.2);
-
-$lightgray: #e5e5e5;
-$gray: #b3b3b3;
-$darkgray: #303030;
-
-// Page layout
-$left-sidebar-width: 270px;
-$right-sidebar-width: 270px;
-$content-width: 65ch;
-$sidebar-h-padding: 1rem;
-
+// The content column is minmax(0, 1fr), not auto: an auto track grows to its widest item's
+// min-content, so one wide element (a themed header row, a long unbreakable word) widened the
+// whole page past the screen instead of overflowing on its own.
 $mobileGrid: (
   templateRows: "auto auto auto auto auto",
-  templateColumns: "auto",
+  templateColumns: "minmax(0, 1fr)",
   rowGap: "5px",
   columnGap: "5px",
   templateAreas:
@@ -59,7 +44,7 @@ $mobileGrid: (
 );
 $tabletGrid: (
   templateRows: "auto auto auto auto",
-  templateColumns: "#{$sidePanelWidth} auto",
+  templateColumns: "#{$sidePanelWidth} minmax(0, 1fr)",
   rowGap: "5px",
   columnGap: "5px",
   templateAreas:
@@ -78,27 +63,3 @@ $desktopGrid: (
       "grid-sidebar-left grid-center grid-sidebar-right"\
       "grid-sidebar-left grid-footer grid-sidebar-right"',
 );
-
-:root {
-  --light: #f8f8f8;
-  --dark: #1e1e1e;
-  --secondary: #565656;
-  --tertiary: #a6a6a6;
-  --highlight: rgba(187, 237, 110, 0.2);
-
-  --lightgray: #e5e5e5;
-  --gray: #b3b3b3;
-  --darkgray: #303030;
-}
-
-[saved-theme="dark"] {
-  --light: #1e1e1e;
-  --dark: #f8f8f8;
-  --secondary: #a6a6a6;
-  --tertiary: #565656;
-  --highlight: rgba(187, 237, 110, 0.2);
-
-  --lightgray: #303030;
-  --gray: #b3b3b3;
-  --darkgray: #e5e5e5;
-}

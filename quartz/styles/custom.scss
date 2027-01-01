@@ -417,3 +417,8 @@ body {
     display: none !important;         /* 隐藏文字 */
   }
 }
+
+/* Explorer file font size (carried over from v4 explorer.scss tweak) */
+.explorer .explorer-content ul li > a {
+  font-size: 0.95rem;
+}
