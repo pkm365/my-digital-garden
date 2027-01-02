@@ -91,4 +91,23 @@ describe("five-year journal", () => {
     assert.strictEqual(buildRow.doneCount, 1)
     assert.strictEqual(buildRow.streak, 1)
   })
+
+  test("merges several logs on the same day for habits", () => {
+    const files = [
+      {
+        slug: "becoming/flash-2027-01-02",
+        relativePath: "becoming/flash-2027-01-02.md",
+        frontmatter: { title: "2027-01-02 手绘日记", type: "log", exercise: false },
+      },
+      {
+        slug: "becoming/2027-01-02-health",
+        relativePath: "becoming/2027-01-02-health.md",
+        frontmatter: { title: "2027-01-02 运动与步数", type: "log", exercise: true },
+      },
+    ] as unknown as QuartzPluginData[]
+    const matrix = computeHabitMatrix(dailyLogs(files), undefined, "2027-01-02", 5)
+    const exerciseRow = matrix.rows.find((r) => r.key === "exercise")!
+    assert.strictEqual(exerciseRow.doneCount, 1)
+    assert.strictEqual(exerciseRow.cells.at(-1)?.slug, "becoming/2027-01-02-health")
+  })
 })

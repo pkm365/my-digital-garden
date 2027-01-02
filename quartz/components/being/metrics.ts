@@ -172,7 +172,14 @@ export function computeHabitMatrix(
   const fm = (goalsFile?.frontmatter ?? {}) as Record<string, unknown>
   const habits = Array.isArray(fm.habits) ? (fm.habits as HabitConfig[]) : DEFAULT_HABITS
 
-  const byDate = new Map(logs.map((log) => [log.date, log]))
+  // a day can hold several logs (e.g. a hand-drawn journal plus the
+  // auto-synced health log); a habit counts if ANY of them marks it
+  const byDate = new Map<string, Log[]>()
+  for (const log of logs) {
+    const day = byDate.get(log.date)
+    if (day) day.push(log)
+    else byDate.set(log.date, [log])
+  }
   const today = new Date()
   const buildIso = isoDate(today.getFullYear(), today.getMonth() + 1, today.getDate())
   const experimentStart = `${START_YEAR}-01-01`
@@ -187,16 +194,20 @@ export function computeHabitMatrix(
 
   const rows: HabitRow[] = habits.map((habit) => {
     const cells: HabitCell[] = dates.map((date) => {
-      const log = byDate.get(date)
-      if (!log) return { date, done: false }
+      const dayLogs = byDate.get(date)
+      if (!dayLogs?.length) return { date, done: false }
       if (habit.key === "_log") {
-        return { date, done: true, slug: log.file.slug }
+        return { date, done: true, slug: dayLogs[0].file.slug }
       }
-      const logFm = (log.file.frontmatter ?? {}) as Record<string, unknown>
+      const hit = dayLogs.find((log) =>
+        isTruthyMetric(
+          ((log.file.frontmatter ?? {}) as Record<string, unknown>)[habit.key],
+        ),
+      )
       return {
         date,
-        done: isTruthyMetric(logFm[habit.key]),
-        slug: log.file.slug,
+        done: Boolean(hit),
+        slug: (hit ?? dayLogs[0]).file.slug,
       }
     })
 
