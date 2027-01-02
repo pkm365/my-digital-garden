@@ -31,7 +31,19 @@ const links = [
   { title: "首页", slug: "index" },
   { title: "蓝图", slug: "becoming/blueprint.excalidraw" },
   { title: "仪表盘", slug: "becoming/goals" },
+  { title: "每日日记", slug: "becoming/daily-log.base" },
   { title: "实验", slug: "becoming/experiments.base" },
+]
+const columnGroups = [
+  {
+    heading: "专栏",
+    links: [
+      { title: "工厂里的思考", slug: "columns/factory" },
+      { title: "拆解数字化", slug: "columns/digitalization" },
+      { title: "AI 进工厂", slug: "columns/ai-factory" },
+      { title: "可嘉看世界", slug: "columns/world" },
+    ],
+  },
 ]
 const brand = BrandLogo({
   title: "Jarry Feng",
@@ -42,10 +54,10 @@ const brand = BrandLogo({
     { label: "Email", href: "mailto:jarry.feng@gmail.com", icon: "mail" },
   ],
 })
-const nav = MainNav({ links })
+const nav = MainNav({ links, groups: columnGroups })
 const titles = {
   ...Object.fromEntries(links.map(({ slug, title }) => [slug, title])),
-  "becoming/daily-log.base": "每日记录",
+  ...Object.fromEntries(columnGroups.flatMap((g) => g.links).map(({ slug, title }) => [slug, title])),
   "becoming/我的2027手绘地图.excalidraw": "手绘地图",
   about: "关于我",
 }

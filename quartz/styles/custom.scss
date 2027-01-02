@@ -289,13 +289,40 @@ summary:focus-visible {
 .main-nav {
   display: flex;
   flex-direction: column;
+  gap: 0.9rem;
   margin: 0.75rem 0 0.25rem;
 
+  .main-nav-primary,
+  .main-nav-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .main-nav-group {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--lightgray);
+  }
+
+  .main-nav-heading {
+    font-family: var(--codeFont);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--being-muted);
+    margin-bottom: 0.35rem;
+  }
+
   a {
-    padding: 0.35rem 0;
-    font-size: 1rem;
+    padding: 0.32rem 0;
+    font-size: 0.98rem;
     font-weight: 400;
     color: var(--being-ink-soft);
+  }
+
+  .main-nav-group a {
+    padding: 0.26rem 0;
+    font-size: 0.9rem;
+    color: var(--being-muted);
   }
 
   a:hover {
@@ -305,6 +332,40 @@ summary:focus-visible {
   a[aria-current="page"] {
     color: var(--secondary);
     font-weight: 600;
+  }
+
+  @media all and #{$mobile} {
+    gap: 0.45rem;
+    margin: 0;
+    width: 100%;
+
+    .main-nav-primary,
+    .main-nav-group {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.15rem 0.9rem;
+    }
+
+    .main-nav-group {
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--lightgray);
+    }
+
+    .main-nav-heading {
+      margin-bottom: 0;
+      margin-right: 0.1rem;
+    }
+
+    a {
+      padding: 0.12rem 0;
+      font-size: 0.88rem;
+    }
+
+    .main-nav-group a {
+      padding: 0.1rem 0;
+      font-size: 0.82rem;
+    }
   }
 }
 
