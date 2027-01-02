@@ -66,3 +66,5 @@ habits:
     label: 运动与体能
     note: "每日记录 frontmatter 写入 exercise: true"
 ---
+
+![[思想指纹.excalidraw]]

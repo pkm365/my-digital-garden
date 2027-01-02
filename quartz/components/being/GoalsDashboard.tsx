@@ -5,19 +5,17 @@ import {
   GOALS_SLUG,
   computeGoalLedger,
   computeHabitMatrix,
-  readNorthStar,
 } from "./metrics"
 
 /**
  * Full goals & daily metrics page (`becoming/goals`):
- * 1. North Star (Intellectual Signature & 5 core viewpoints)
- * 2. Five-Year Asset Ledger (2027–2031)
- * 3. Rolling 30-day Daily Habit Matrix
+ * 1. Five-Year Asset Ledger (2027–2031)
+ * 2. Rolling 30-day Daily Habit Matrix
+ * (The Intellectual Signature panorama is embedded directly above in goals.md.)
  */
 const GoalsDashboard: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
   if (fileData.slug !== GOALS_SLUG) return null
 
-  const northStar = readNorthStar(fileData)
   const ledger = computeGoalLedger(allFiles, fileData)
   const logs = dailyLogs(allFiles)
   const { startDate, endDate, rows } = computeHabitMatrix(logs, fileData)
@@ -25,38 +23,6 @@ const GoalsDashboard: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
 
   return (
     <div class="goals-board">
-      {(northStar.positioning || northStar.avoid || northStar.principles.length > 0) && (
-        <section class="goals-section goals-northstar" aria-label="思想指纹与核心观点">
-          <div class="goals-section-head">
-            <h2>思想指纹 · 北极星</h2>
-            <span class="goals-meta">Intellectual Signature</span>
-          </div>
-
-          {northStar.positioning && <p class="goals-positioning">{northStar.positioning}</p>}
-
-          {northStar.avoid && (
-            <div class="goals-avoid">
-              <span class="goals-kicker">我想帮助别人避免</span>
-              <p>{northStar.avoid}</p>
-            </div>
-          )}
-
-          {northStar.principles.length > 0 && (
-            <ol class="goals-principles">
-              {northStar.principles.map((p, idx) => (
-                <li>
-                  <span class="goals-num">{String(idx + 1).padStart(2, "0")}</span>
-                  <div class="goals-principle-body">
-                    <strong>{p.title}</strong>
-                    {p.detail && <span>{p.detail}</span>}
-                  </div>
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
-      )}
-
       <section class="goals-section goals-ledger" aria-label="五年资产账本">
         <div class="goals-section-head">
           <h2>五年资产账本</h2>

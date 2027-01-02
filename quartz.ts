@@ -61,12 +61,11 @@ export const layout = await loadQuartzLayout({
     beforeBody: [
       JournalHome(),
       NoteHeader({ titles }),
-      GoalsDashboard(),
       ...(defaults.beforeBody ?? []),
     ],
     left: withNav(defaults.left ?? []),
     right: [MiniCalendar(), ...(defaults.right ?? []), LinksPanel()],
-    afterBody: [LogPager(), ...(defaults.afterBody ?? [])],
+    afterBody: [GoalsDashboard(), LogPager(), ...(defaults.afterBody ?? [])],
   },
   byPageType: Object.fromEntries(
     ownSidebars.map(([type, slots]) => [
