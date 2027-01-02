@@ -16,6 +16,15 @@ const transformers = config.plugins.transformers
 const toc = transformers.findIndex((t) => t.name === "TableOfContents")
 transformers.splice(toc === -1 ? transformers.length : toc, 0, RepeatedTitle())
 
+// Render Excalidraw drawings inside the standard three-column layout (left nav + canvas + right sidebar).
+const excalidrawPageType = config.plugins.pageTypes?.find(
+  (pt) => pt.frame === "excalidraw" || pt.layout === "excalidraw",
+)
+if (excalidrawPageType) {
+  excalidrawPageType.frame = "default"
+  excalidrawPageType.layout = "default"
+}
+
 // The layout from quartz.config.yaml, plus this site's own components.
 const { defaults, byPageType } = await loadQuartzLayout()
 const links = [

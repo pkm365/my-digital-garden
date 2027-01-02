@@ -348,6 +348,37 @@ summary:focus-visible {
   font-display: swap;
 }
 
+/* Excalidraw drawings rendered inside the standard three-column page frame */
+.page:not([data-frame="excalidraw"]) .center > .excalidraw-page {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  height: auto;
+  min-height: 420px;
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--being-surface);
+  margin: 0.75rem 0 1.25rem;
+
+  .excalidraw-container {
+    width: 100%;
+    height: 100%;
+    background: transparent !important;
+  }
+
+  .excalidraw-controls {
+    position: absolute !important;
+    bottom: 0.75rem;
+    right: 0.75rem;
+  }
+
+  @media all and #{$mobile} {
+    aspect-ratio: 16 / 10;
+    min-height: 220px;
+  }
+}
+
 /* Excalidraw SVG typography: handwritten notes use Muyao-Softbrush; template labels stay crisp blueprint fonts. */
 .excalidraw-container svg text[font-family*="Virgil"] {
   font-family: "Muyao-Softbrush", "Virgil", "PingFang SC", cursive !important;
@@ -2058,6 +2089,13 @@ li.section-li {
 
 /* ---------- Phone ---------- */
 @media all and #{$mobile} {
+  .page > #quartz-body .sidebar.right {
+    display: flex;
+    flex-direction: column !important;
+    gap: 1rem;
+    padding: 1.25rem 0 1.5rem;
+  }
+
   .left.sidebar {
     flex-wrap: wrap;
     row-gap: 0.75rem !important;
