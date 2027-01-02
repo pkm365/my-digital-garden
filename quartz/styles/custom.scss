@@ -356,9 +356,25 @@ summary:focus-visible {
   }
 }
 
-/* Unify Excalidraw SVG text typography with the site's Chinese/Latin font stack. */
-.excalidraw-container svg text {
+@font-face {
+  font-family: "Muyao-Softbrush";
+  src: url("/static/fonts/Muyao-Softbrush.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Excalidraw SVG typography: handwritten notes use Muyao-Softbrush; template labels stay crisp blueprint fonts. */
+.excalidraw-container svg text[font-family*="Virgil"] {
+  font-family: "Muyao-Softbrush", "Virgil", "PingFang SC", cursive !important;
+}
+
+.excalidraw-container svg text[font-family*="Helvetica"] {
   font-family: var(--being-sans) !important;
+}
+
+.excalidraw-container svg text[font-family*="Cascadia"] {
+  font-family: var(--codeFont) !important;
 }
 
 /* ---------- Right sidebar ---------- */
