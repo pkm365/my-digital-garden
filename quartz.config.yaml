@@ -8,7 +8,7 @@ configuration:
   enablePopovers: true
   analytics:
     provider: plausible
-  locale: en-US
+  locale: zh-CN
   baseUrl: being.pkm365.com
   ignorePatterns:
     - private
@@ -18,30 +18,32 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Newsreader
-      body: Inter
-      code: JetBrains Mono
+      header:
+        name: Noto Serif SC
+        weights: [600]
+      body: IBM Plex Sans
+      code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#FBF9F5"
-        lightgray: "#E6E0D4"
-        gray: "#9A9287"
-        darkgray: "#2E2A26"
-        dark: "#171513"
-        secondary: "#2D5A43"
-        tertiary: "#B86B35"
-        highlight: "rgba(45, 90, 67, 0.08)"
-        textHighlight: "rgba(217, 160, 91, 0.25)"
+        light: "#F7F9FB"
+        lightgray: "#DCE3EB"
+        gray: "#647182"
+        darkgray: "#27313F"
+        dark: "#121A26"
+        secondary: "#1F4FA3"
+        tertiary: "#123670"
+        highlight: "rgba(31, 79, 163, 0.07)"
+        textHighlight: "rgba(255, 214, 92, 0.45)"
       darkMode:
-        light: "#141311"
-        lightgray: "#2B2824"
-        gray: "#7A746C"
-        darkgray: "#D8D3CA"
-        dark: "#F5F2EB"
-        secondary: "#7EC49A"
-        tertiary: "#E09A67"
-        highlight: "rgba(126, 196, 154, 0.12)"
-        textHighlight: "rgba(224, 154, 103, 0.22)"
+        light: "#0F1B2E"
+        lightgray: "#26364F"
+        gray: "#8C9DB5"
+        darkgray: "#CFD9E6"
+        dark: "#F1F5FA"
+        secondary: "#8DB8F5"
+        tertiary: "#C2DAFB"
+        highlight: "rgba(141, 184, 245, 0.1)"
+        textHighlight: "rgba(255, 214, 92, 0.25)"
   links:
     markdownLinkResolution: shortest
     # disableBrokenWikilinks: true  # Set false to stop adding a "broken" CSS class to internal links whose target does not exist.
@@ -159,6 +161,8 @@ plugins:
     enabled: true
   - source: "@quartz-community/explorer"
     enabled: true
+    options:
+      title: 全部笔记
     layout:
       position: left
       priority: 50
@@ -166,7 +170,8 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 10
+      priority: 60
+      condition: not-index
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -180,20 +185,21 @@ plugins:
     layout:
       position: right
       priority: 50
+      condition: has-backlinks
   - source: "@quartz-community/article-title"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 10
       condition: not-index
   - source: "@quartz-community/content-meta"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 20
       condition: not-index
   - source: "@quartz-community/tag-list"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 30
@@ -215,7 +221,7 @@ plugins:
       priority: 35
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 5
@@ -269,7 +275,7 @@ plugins:
         - tags
         - aliases
       excludedProperties: []
-      hidePropertiesView: false
+      hidePropertiesView: true
     order: 5
     layout:
       position: beforeBody
