@@ -31,7 +31,6 @@ const links = [
   { title: "首页", slug: "index" },
   { title: "蓝图", slug: "becoming/blueprint.excalidraw" },
   { title: "仪表盘", slug: "becoming/goals" },
-  { title: "每日记录", slug: "becoming/daily-log.base" },
   { title: "实验", slug: "becoming/experiments.base" },
 ]
 const brand = BrandLogo({
@@ -46,6 +45,7 @@ const brand = BrandLogo({
 const nav = MainNav({ links })
 const titles = {
   ...Object.fromEntries(links.map(({ slug, title }) => [slug, title])),
+  "becoming/daily-log.base": "每日记录",
   "becoming/我的2027手绘地图.excalidraw": "手绘地图",
   about: "关于我",
 }
