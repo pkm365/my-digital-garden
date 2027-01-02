@@ -1,7 +1,30 @@
+import fs from "fs"
+import path from "path"
 import { QuartzPluginData } from "../../plugins/vfile"
 import { Log, START_YEAR, isoDate } from "./journal"
 
 export const GOALS_SLUG = "becoming/goals"
+
+export type ActivityDay = {
+  writing?: boolean
+  build?: boolean
+  exercise?: boolean
+  writingWords?: number
+  githubCommits?: number
+  [key: string]: unknown
+}
+
+export type ActivityMap = Record<string, ActivityDay>
+
+export function loadActivityMap(filePath = path.join(process.cwd(), "content", "data", "activity.json")): ActivityMap {
+  try {
+    if (!fs.existsSync(filePath)) return {}
+    const parsed = JSON.parse(fs.readFileSync(filePath, "utf8"))
+    return parsed && typeof parsed === "object" ? (parsed as ActivityMap) : {}
+  } catch {
+    return {}
+  }
+}
 
 export type GoalConfig = {
   id: string
@@ -162,31 +185,78 @@ function addDays(iso: string, delta: number): string {
   return isoDate(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate())
 }
 
+function extractFileIsoDate(file: QuartzPluginData): string | undefined {
+  const fm = (file.frontmatter ?? {}) as Record<string, unknown>
+  const fmDate = fm.date
+  const rawDate =
+    fmDate instanceof Date
+      ? fmDate.toISOString().slice(0, 10)
+      : typeof fmDate === "string"
+        ? fmDate
+        : ""
+  const name = (file.relativePath as string | undefined)?.split("/").pop() ?? ""
+  for (const text of [rawDate, name]) {
+    const iso = /\d{4}-\d{2}-\d{2}/.exec(text)?.[0]
+    if (iso) return iso
+  }
+  const d = file.dates?.created ?? file.dates?.modified
+  if (d instanceof Date && !isNaN(d.getTime())) {
+    return isoDate(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate())
+  }
+  return undefined
+}
+
+function hasKind(file: QuartzPluginData, target: string): boolean {
+  const kind = (file.frontmatter as Record<string, unknown> | undefined)?.kind
+  if (Array.isArray(kind)) return kind.includes(target)
+  return kind === target
+}
+
 /** Build a rolling N-day habit matrix ending on `anchorIso` (defaults to latest log or experiment start). */
 export function computeHabitMatrix(
   logs: Log[],
   goalsFile?: QuartzPluginData,
   anchorIso?: string,
   windowDays = 30,
+  allFiles: QuartzPluginData[] = [],
+  activityMap?: ActivityMap,
 ): { startDate: string; endDate: string; rows: HabitRow[] } {
   const fm = (goalsFile?.frontmatter ?? {}) as Record<string, unknown>
   const habits = Array.isArray(fm.habits) ? (fm.habits as HabitConfig[]) : DEFAULT_HABITS
+  const activity = activityMap ?? {}
 
-  // a day can hold several logs (e.g. a hand-drawn journal plus the
-  // auto-synced health log); a habit counts if ANY of them marks it
+  // A day can hold several logs (e.g. a hand-drawn journal plus the
+  // auto-synced health log); a habit counts if ANY of them marks it.
   const byDate = new Map<string, Log[]>()
   for (const log of logs) {
     const day = byDate.get(log.date)
     if (day) day.push(log)
     else byDate.set(log.date, [log])
   }
+
+  // Auto-detect site notes published on a given date for writing (kind: article) and build (kind: demo / type: experiment)
+  const autoArticleDates = new Map<string, string>()
+  const autoBuildDates = new Map<string, string>()
+  for (const file of allFiles) {
+    if ((file as { unlisted?: boolean }).unlisted === true || !file.slug) continue
+    const iso = extractFileIsoDate(file)
+    if (!iso) continue
+    if (hasKind(file, "article")) autoArticleDates.set(iso, file.slug)
+    if (hasKind(file, "demo") || file.frontmatter?.type === "experiment") {
+      autoBuildDates.set(iso, file.slug)
+    }
+  }
   const today = new Date()
   const buildIso = isoDate(today.getFullYear(), today.getMonth() + 1, today.getDate())
   const experimentStart = `${START_YEAR}-01-01`
   const latestLog = logs[0]?.date
+  const latestActivity = Object.keys(activity).sort().pop()
   const endDate =
     anchorIso ??
-    [experimentStart, buildIso, latestLog].filter((d): d is string => Boolean(d)).sort().pop()!
+    [experimentStart, buildIso, latestLog, latestActivity]
+      .filter((d): d is string => Boolean(d))
+      .sort()
+      .pop()!
 
   const dates = Array.from({ length: windowDays }, (_, i) =>
     addDays(endDate, -(windowDays - 1 - i)),
@@ -194,21 +264,26 @@ export function computeHabitMatrix(
 
   const rows: HabitRow[] = habits.map((habit) => {
     const cells: HabitCell[] = dates.map((date) => {
-      const dayLogs = byDate.get(date)
-      if (!dayLogs?.length) return { date, done: false }
+      const dayLogs = byDate.get(date) ?? []
+      const ext = activity[date]
+
       if (habit.key === "_log") {
-        return { date, done: true, slug: dayLogs[0].file.slug }
+        return dayLogs.length > 0 ? { date, done: true, slug: dayLogs[0].file.slug } : { date, done: false }
       }
-      const hit = dayLogs.find((log) =>
-        isTruthyMetric(
-          ((log.file.frontmatter ?? {}) as Record<string, unknown>)[habit.key],
-        ),
+
+      const logHit = dayLogs.find((log) =>
+        isTruthyMetric(((log.file.frontmatter ?? {}) as Record<string, unknown>)[habit.key]),
       )
-      return {
-        date,
-        done: Boolean(hit),
-        slug: (hit ?? dayLogs[0]).file.slug,
-      }
+      const fromActivity = Boolean(ext && isTruthyMetric(ext[habit.key]))
+      const autoSlug =
+        habit.key === "writing"
+          ? autoArticleDates.get(date)
+          : habit.key === "build"
+            ? autoBuildDates.get(date)
+            : undefined
+      const done = Boolean(logHit) || fromActivity || Boolean(autoSlug)
+      const slug = autoSlug ?? logHit?.file.slug ?? dayLogs[0]?.file.slug
+      return { date, done, slug: done ? slug : undefined }
     })
 
     const doneCount = cells.filter((c) => c.done).length

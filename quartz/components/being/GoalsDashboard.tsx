@@ -5,6 +5,7 @@ import {
   GOALS_SLUG,
   computeGoalLedger,
   computeHabitMatrix,
+  loadActivityMap,
 } from "./metrics"
 
 /**
@@ -18,7 +19,15 @@ const GoalsDashboard: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
 
   const ledger = computeGoalLedger(allFiles, fileData)
   const logs = dailyLogs(allFiles)
-  const { startDate, endDate, rows } = computeHabitMatrix(logs, fileData)
+  const activity = loadActivityMap()
+  const { startDate, endDate, rows } = computeHabitMatrix(
+    logs,
+    fileData,
+    undefined,
+    30,
+    allFiles,
+    activity,
+  )
   const link = (slug: string) => resolveRelative(fileData.slug!, slug as FullSlug)
 
   return (
