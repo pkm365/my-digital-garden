@@ -11,7 +11,45 @@ export type ActivityDay = {
   exercise?: boolean
   writingWords?: number
   githubCommits?: number
+  // health sync (being-health/publish.py): running lights exercise,
+  // the rest is tracking data shown on the dashboard
+  steps?: number
+  hrv_ms?: number
+  vo2_max?: number
+  vo2_max_date?: string
+  workouts?: string[]
   [key: string]: unknown
+}
+
+export type HealthDay = {
+  date: string
+  steps?: number
+  hrv?: number
+  vo2?: number
+  exercise: boolean
+  workouts: string[]
+}
+
+/** Health series for the dashboard: every activity day carrying health data, oldest first. */
+export function healthSeries(activity: ActivityMap): HealthDay[] {
+  return Object.keys(activity)
+    .sort()
+    .flatMap((date) => {
+      const day = activity[date]
+      const hasHealth =
+        day.steps !== undefined || day.hrv_ms !== undefined || day.vo2_max !== undefined
+      if (!hasHealth) return []
+      return [
+        {
+          date,
+          steps: day.steps,
+          hrv: day.hrv_ms,
+          vo2: day.vo2_max,
+          exercise: isTruthyMetric(day.exercise),
+          workouts: Array.isArray(day.workouts) ? day.workouts : [],
+        },
+      ]
+    })
 }
 
 export type ActivityMap = Record<string, ActivityDay>

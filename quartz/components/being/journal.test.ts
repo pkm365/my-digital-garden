@@ -2,7 +2,7 @@ import test, { describe } from "node:test"
 import assert from "node:assert"
 import { QuartzPluginData } from "../../plugins/vfile"
 import { TOTAL_DAYS, bareTitle, dailyLogs, dayNumber, daysInMonth, longDate } from "./journal"
-import { computeGoalLedger, computeHabitMatrix } from "./metrics"
+import { computeGoalLedger, computeHabitMatrix, healthSeries } from "./metrics"
 
 const note = (name: string, type = "log", extra = {}) =>
   ({
@@ -109,5 +109,16 @@ describe("five-year journal", () => {
     const exerciseRow = matrix.rows.find((r) => r.key === "exercise")!
     assert.strictEqual(exerciseRow.doneCount, 1)
     assert.strictEqual(exerciseRow.cells.at(-1)?.slug, "becoming/2027-01-02-health")
+  })
+  test("extracts health series from activity map", () => {
+    const series = healthSeries({
+      "2027-01-01": { build: true, steps: 4836, hrv_ms: 40.6, vo2_max: 38.24 },
+      "2027-01-02": { exercise: true, steps: 17508, vo2_max: 38.59, workouts: ["跑步"] },
+      "2027-01-03": { build: true },
+    })
+    assert.strictEqual(series.length, 2)
+    assert.strictEqual(series[0].exercise, false)
+    assert.strictEqual(series[1].exercise, true)
+    assert.strictEqual(series[1].vo2, 38.59)
   })
 })
