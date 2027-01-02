@@ -3,8 +3,10 @@
  * Sync automatic habit signals into content/data/activity.json:
  *   1. `writing`: Obsidian Vault `040 输出/` markdown notes modified in the last 30 days
  *      whose non-frontmatter body has >= 300 CJK chars or words.
- *   2. `build`: GitHub daily contributions (commits/PRs/etc., including private repos)
- *      queried via `gh api graphql` for the authenticated account.
+ *   2. `build`: Commits in tracked GitHub engineering repos over the last 30 days:
+ *      - `pkm365/ai-foundry`: all commits count
+ *      - `pkm365/my-digital-garden` (feat/personal-site-v1): only code/config commits count
+ *        (commits touching only `content/` or authored by Quartz Syncer are excluded).
  *
  * Usage:
  *   node scripts/sync-activity.mjs          # update content/data/activity.json locally
@@ -22,6 +24,11 @@ const VAULT_WRITING_DIR = process.env.OBSIDIAN_WRITING_DIR || "/Users/amanda/Vau
 const MIN_WRITING_UNITS = Number(process.env.MIN_WRITING_UNITS || "300")
 const WINDOW_DAYS = 30
 const SHOULD_PUSH = process.argv.includes("--push")
+
+const BUILD_REPOS = [
+  { repo: "pkm365/ai-foundry", mode: "all" },
+  { repo: "pkm365/my-digital-garden", branch: "feat/personal-site-v1", mode: "code-only" },
+]
 
 function localIsoDate(date) {
   const y = date.getFullYear()
@@ -82,52 +89,70 @@ function collectObsidianWriting() {
   return totalsByDate
 }
 
-/** 2. Fetch GitHub contribution calendar via authenticated `gh` CLI (includes private repos). */
+function ghJson(endpoint) {
+  const raw = execFileSync("gh", ["api", endpoint], {
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "pipe"],
+  })
+  return JSON.parse(raw)
+}
+
+/** Check whether a commit in a code-only repo modified any non-content engineering file. */
+function isCodeCommit(repo, commitSummary) {
+  const authorName = commitSummary?.commit?.author?.name || ""
+  const message = commitSummary?.commit?.message || ""
+  if (/quartz syncer/i.test(authorName) || /sync daily writing/i.test(message)) return false
+  try {
+    const detail = ghJson(`repos/${repo}/commits/${commitSummary.sha}`)
+    const files = detail.files || []
+    return files.some((f) => f.filename && !f.filename.startsWith("content/"))
+  } catch {
+    return false
+  }
+}
+
+/** 2. Collect build commits from configured GitHub repos within WINDOW_DAYS. */
 function collectGitHubBuild() {
   const commitsByDate = {}
-  try {
-    const query = `
-      query {
-        viewer {
-          login
-          contributionsCollection {
-            contributionCalendar {
-              weeks {
-                contributionDays {
-                  date
-                  contributionCount
-                }
-              }
-            }
-          }
-        }
+  const sinceIso = new Date(Date.now() - WINDOW_DAYS * 86_400_000).toISOString()
+
+  for (const cfg of BUILD_REPOS) {
+    try {
+      const qs = new URLSearchParams({ since: sinceIso, per_page: "100" })
+      if (cfg.branch) qs.set("sha", cfg.branch)
+      const commits = ghJson(`repos/${cfg.repo}/commits?${qs.toString()}`)
+      let counted = 0
+      for (const c of commits) {
+        const rawDate = c?.commit?.author?.date || c?.commit?.committer?.date
+        if (!rawDate) continue
+        if (cfg.mode === "code-only" && !isCodeCommit(cfg.repo, c)) continue
+        const iso = localIsoDate(new Date(rawDate))
+        commitsByDate[iso] = (commitsByDate[iso] || 0) + 1
+        counted++
       }
-    `
-    const raw = execFileSync("gh", ["api", "graphql", "-f", `query=${query}`], {
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    })
-    const data = JSON.parse(raw)
-    const weeks = data?.data?.viewer?.contributionsCollection?.contributionCalendar?.weeks || []
-    const cutoffIso = localIsoDate(new Date(Date.now() - WINDOW_DAYS * 86_400_000))
-    for (const week of weeks) {
-      for (const day of week.contributionDays || []) {
-        if (day.date >= cutoffIso && day.contributionCount > 0) {
-          commitsByDate[day.date] = day.contributionCount
-        }
-      }
+      console.log(`GitHub (${cfg.repo}, ${cfg.mode}): ${counted} engineering commits in last ${WINDOW_DAYS}d`)
+    } catch (err) {
+      console.warn(`Warning: failed to query ${cfg.repo}:`, err.message)
     }
-    console.log(
-      `GitHub (@${data?.data?.viewer?.login}): found ${Object.keys(commitsByDate).length} active days in last ${WINDOW_DAYS}d`,
-    )
-  } catch (err) {
-    console.warn("Warning: GitHub sync failed:", err.message)
   }
   return commitsByDate
 }
 
 function main() {
   const activity = loadExisting()
+  const cutoffIso = localIsoDate(new Date(Date.now() - WINDOW_DAYS * 86_400_000))
+
+  // Refresh recent window build/writing flags cleanly while preserving older history & exercise flags
+  for (const date of Object.keys(activity)) {
+    if (date >= cutoffIso) {
+      delete activity[date].build
+      delete activity[date].githubCommits
+      delete activity[date].writing
+      delete activity[date].writingWords
+      if (Object.keys(activity[date]).length === 0) delete activity[date]
+    }
+  }
+
   const writingByDate = collectObsidianWriting()
   const githubByDate = collectGitHubBuild()
 
@@ -147,7 +172,6 @@ function main() {
     }
   }
 
-  // Sort keys chronologically for clean git diffs
   const sorted = Object.fromEntries(
     Object.keys(activity)
       .sort()
