@@ -326,7 +326,7 @@ summary:focus-visible {
   overflow-y: auto !important;
   background: var(--light);
   border-right: 1px solid var(--lightgray);
-  box-shadow: 4px 0 20px rgba(24, 34, 46, 0.06);
+  box-shadow: none;
 
   .explorer {
     margin-top: 0.25rem;
@@ -335,6 +335,30 @@ summary:focus-visible {
   .explorer .folder-outer ul {
     padding-left: 0.75rem;
   }
+}
+
+/* Keep the left sidebar permanently visible on desktop Excalidraw pages so navigation never disappears. */
+@media all and (min-width: 1024px) {
+  .page[data-frame="excalidraw"] {
+    --excalidraw-sidebar-width: 300px;
+
+    .excalidraw-sidebar {
+      left: 0 !important;
+    }
+
+    .excalidraw-frame {
+      padding-left: var(--excalidraw-sidebar-width) !important;
+    }
+
+    .excalidraw-sidebar-toggle {
+      display: none !important;
+    }
+  }
+}
+
+/* Unify Excalidraw SVG text typography with the site's Chinese/Latin font stack. */
+.excalidraw-container svg text {
+  font-family: var(--being-sans) !important;
 }
 
 /* ---------- Right sidebar ---------- */
