@@ -170,8 +170,7 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 60
-      condition: not-index
+      priority: 40
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -181,7 +180,7 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 50

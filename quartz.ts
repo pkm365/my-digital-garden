@@ -3,8 +3,10 @@ import { RepeatedTitle } from "./quartz/plugins/transformers/repeatedTitle"
 import BrandLogo from "./quartz/components/being/BrandLogo"
 import GoalsDashboard from "./quartz/components/being/GoalsDashboard"
 import JournalHome from "./quartz/components/being/JournalHome"
+import LinksPanel from "./quartz/components/being/LinksPanel"
 import LogPager from "./quartz/components/being/LogPager"
 import MainNav from "./quartz/components/being/MainNav"
+import MiniCalendar from "./quartz/components/being/MiniCalendar"
 import NoteHeader from "./quartz/components/being/NoteHeader"
 
 const config = await loadQuartzConfig()
@@ -54,9 +56,16 @@ export const layout = await loadQuartzLayout({
       ...(defaults.beforeBody ?? []),
     ],
     left: withNav(defaults.left ?? []),
+    right: [MiniCalendar(), ...(defaults.right ?? []), LinksPanel()],
     afterBody: [LogPager(), ...(defaults.afterBody ?? [])],
   },
   byPageType: Object.fromEntries(
-    ownSidebars.map(([type, slots]) => [type, { left: withNav(slots.left!) }]),
+    ownSidebars.map(([type, slots]) => [
+      type,
+      {
+        left: withNav(slots.left!),
+        right: [MiniCalendar(), ...(defaults.right ?? []), LinksPanel()],
+      },
+    ]),
   ),
 })
