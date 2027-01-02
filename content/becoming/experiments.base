@@ -1,0 +1,46 @@
+filters:
+  and:
+    - file.inFolder("becoming")
+    - type == "experiment"
+properties:
+  file.name:
+    displayName: 实验
+  status:
+    displayName: 状态
+  area:
+    displayName: 方向
+  started:
+    displayName: 开始日期
+  summary:
+    displayName: 简介
+views:
+  - type: cards
+    name: 卡片
+    order:
+      - file.name
+      - status
+      - area
+      - summary
+    sort:
+      - property: started
+        direction: DESC
+  - type: table
+    name: 表格
+    order:
+      - file.name
+      - status
+      - area
+      - started
+      - summary
+    sort:
+      - property: started
+        direction: DESC
+  - type: board
+    name: 按状态
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - area
+      - summary

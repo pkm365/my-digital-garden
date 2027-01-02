@@ -2,14 +2,14 @@
 # Template: obsidian
 # Optimized for Obsidian vaults with full OFM support and shortest link resolution.
 configuration:
-  pageTitle: "🌱Kejia's Digital Garden"
+  pageTitle: "Being"
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
   analytics:
     provider: plausible
-  locale: en-US
-  baseUrl: www.pkm365.com
+  locale: zh-CN
+  baseUrl: being.pkm365.com
   ignorePatterns:
     - private
     - templates
@@ -18,30 +18,32 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header:
+        name: Noto Serif SC
+        weights: [600]
+      body: IBM Plex Sans
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#A6E3A1"
-        tertiary: "#A6E3A1"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#F7F9FB"
+        lightgray: "#DCE3EB"
+        gray: "#647182"
+        darkgray: "#27313F"
+        dark: "#121A26"
+        secondary: "#1F4FA3"
+        tertiary: "#123670"
+        highlight: "rgba(31, 79, 163, 0.07)"
+        textHighlight: "rgba(255, 214, 92, 0.45)"
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#A6E3A1"
-        tertiary: "#A6E3A1"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#0F1B2E"
+        lightgray: "#26364F"
+        gray: "#8C9DB5"
+        darkgray: "#CFD9E6"
+        dark: "#F1F5FA"
+        secondary: "#8DB8F5"
+        tertiary: "#C2DAFB"
+        highlight: "rgba(141, 184, 245, 0.1)"
+        textHighlight: "rgba(255, 214, 92, 0.25)"
   links:
     markdownLinkResolution: shortest
     # disableBrokenWikilinks: true  # Set false to stop adding a "broken" CSS class to internal links whose target does not exist.
@@ -100,7 +102,7 @@ plugins:
       renderEngine: katex
     order: 80
   - source: "@quartz-community/citations"
-    enabled: true
+    enabled: false
     options:
       bibliographyFile: "content/showcase/bibliography.bib"
     order: 85
@@ -158,7 +160,9 @@ plugins:
   - source: "@quartz-community/tag-page"
     enabled: true
   - source: "@quartz-community/explorer"
-    enabled: true
+    enabled: false
+    options:
+      title: 全部笔记
     layout:
       position: left
       priority: 50
@@ -166,7 +170,7 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 10
+      priority: 40
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -176,24 +180,25 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 50
+      condition: has-backlinks
   - source: "@quartz-community/article-title"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 10
       condition: not-index
   - source: "@quartz-community/content-meta"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 20
       condition: not-index
   - source: "@quartz-community/tag-list"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 30
@@ -215,7 +220,7 @@ plugins:
       priority: 35
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 5
@@ -230,7 +235,7 @@ plugins:
         category: Announcements
         categoryId: DIC_kwDOO4KXWc4Crkg1
         lang: zh-CN
-        themeUrl: "https://www.pkm365.com/static/giscus"
+        themeUrl: "https://being.pkm365.com/static/giscus"
         lightTheme: light
         darkTheme: dark
     layout:
@@ -269,7 +274,7 @@ plugins:
         - tags
         - aliases
       excludedProperties: []
-      hidePropertiesView: false
+      hidePropertiesView: true
     order: 5
     layout:
       position: beforeBody
@@ -279,7 +284,7 @@ plugins:
     enabled: true
     options:
       enableInteraction: true
-      darkMode: auto
+      darkMode: light
       exportPadding: 20
     order: 50
 layout:

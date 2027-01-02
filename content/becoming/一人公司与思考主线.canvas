@@ -1,0 +1,177 @@
+{
+  "nodes": [
+    {
+      "id": "g1",
+      "type": "group",
+      "x": -40,
+      "y": -200,
+      "width": 1880,
+      "height": 685,
+      "label": "一人公司与思考主线：从日常记录到对外交付"
+    },
+    {
+      "id": "n1",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 260,
+      "color": "4",
+      "text": "## 1. 日常记录（Obsidian）\n\n每天在 Obsidian 里随手记下：做了什么、想到什么、哪里卡住了。\n\n先写下来，不急着整理。"
+    },
+    {
+      "id": "n2",
+      "type": "text",
+      "x": 480,
+      "y": 0,
+      "width": 360,
+      "height": 260,
+      "color": "5",
+      "text": "## 2. 思考沉淀（数字花园 / Excalidraw）\n\n把零散的记录整理成笔记，用手绘图画出想法之间的关系。\n\n[[我的2027手绘地图.excalidraw|看手绘地图]]"
+    },
+    {
+      "id": "n3",
+      "type": "text",
+      "x": 960,
+      "y": 0,
+      "width": 360,
+      "height": 260,
+      "color": "3",
+      "text": "## 3. 实验验证（Bases 项目清单）\n\n把值得一试的想法变成小实验，记下状态和结果。\n\n[[experiments.base|看实验清单]]"
+    },
+    {
+      "id": "n4",
+      "type": "text",
+      "x": 1440,
+      "y": 0,
+      "width": 360,
+      "height": 260,
+      "color": "6",
+      "text": "## 4. 对外交付（专业方法论与案例）\n\n把验证过的做法整理成方法和案例，分享给同行和客户。"
+    },
+    {
+      "id": "f1",
+      "type": "text",
+      "x": 0,
+      "y": 360,
+      "width": 360,
+      "height": 165,
+      "text": "**[2027-01-01 启动五年个人实验](becoming/2027-01-01-启动五年个人实验)**\n\n五年实验的起点：记录行动，也记录犹豫。"
+    },
+    {
+      "id": "f2",
+      "type": "text",
+      "x": 480,
+      "y": 360,
+      "width": 360,
+      "height": 165,
+      "text": "**[用 Quartz v5 搭一个带手绘感的个人站](becoming/用-quartz-v5-搭一个带手绘感的个人站)**\n\n这个网站的起步版本，手绘地图、清单和白板都在这里。"
+    },
+    {
+      "id": "f3",
+      "type": "text",
+      "x": 960,
+      "y": 360,
+      "width": 360,
+      "height": 165,
+      "text": "**[一个人 + AI 的工作流小实验](becoming/一个人-+-ai-的工作流小实验)**\n\n一个人配合 AI，从想法做到交付。"
+    },
+    {
+      "id": "f4",
+      "type": "text",
+      "x": 1440,
+      "y": 360,
+      "width": 360,
+      "height": 165,
+      "text": "**[制造业现场问题的 AI 拆解笔记](becoming/制造业现场问题的-ai-拆解笔记)**\n\n看看 AI 能帮现场解决哪些问题。"
+    },
+    {
+      "id": "n5",
+      "type": "text",
+      "x": 440,
+      "y": -140,
+      "width": 920,
+      "height": 80,
+      "text": "回头看：每个月复盘一次，看看哪些做法有效，再调整下一步。[[daily-log.base|看日常记录]]"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "fromNode": "n1",
+      "fromSide": "right",
+      "toNode": "n2",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "整理"
+    },
+    {
+      "id": "e2",
+      "fromNode": "n2",
+      "fromSide": "right",
+      "toNode": "n3",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "挑选值得试的"
+    },
+    {
+      "id": "e3",
+      "fromNode": "n3",
+      "fromSide": "right",
+      "toNode": "n4",
+      "toSide": "left",
+      "toEnd": "arrow",
+      "label": "验证有效后"
+    },
+    {
+      "id": "e4",
+      "fromNode": "n4",
+      "fromSide": "top",
+      "toNode": "n5",
+      "toSide": "right",
+      "toEnd": "arrow",
+      "label": "复盘"
+    },
+    {
+      "id": "e5",
+      "fromNode": "n5",
+      "fromSide": "left",
+      "toNode": "n1",
+      "toSide": "top",
+      "toEnd": "arrow",
+      "label": "调整后再记录"
+    },
+    {
+      "id": "e6",
+      "fromNode": "n1",
+      "fromSide": "bottom",
+      "toNode": "f1",
+      "toSide": "top",
+      "toEnd": "none"
+    },
+    {
+      "id": "e7",
+      "fromNode": "n2",
+      "fromSide": "bottom",
+      "toNode": "f2",
+      "toSide": "top",
+      "toEnd": "none"
+    },
+    {
+      "id": "e8",
+      "fromNode": "n3",
+      "fromSide": "bottom",
+      "toNode": "f3",
+      "toSide": "top",
+      "toEnd": "none"
+    },
+    {
+      "id": "e9",
+      "fromNode": "n4",
+      "fromSide": "bottom",
+      "toNode": "f4",
+      "toSide": "top",
+      "toEnd": "none"
+    }
+  ]
+}

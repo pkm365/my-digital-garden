@@ -1,0 +1,19 @@
+{
+  "2027-01-01": {
+    "build": true,
+    "githubCommits": 16,
+    "steps": 4836,
+    "hrv_ms": 40.6,
+    "vo2_max": 38.24,
+    "vo2_max_date": "2026-12-31"
+  },
+  "2027-01-02": {
+    "exercise": true,
+    "steps": 17508,
+    "hrv_ms": 16.4,
+    "vo2_max": 38.59,
+    "workouts": [
+      "跑步 · 10.92 km · 83 分钟 · 配速 7'33\"/km（09:19–10:42）"
+    ]
+  }
+}
