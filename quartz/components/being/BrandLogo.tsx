@@ -1,7 +1,5 @@
-import { FullSlug, joinSegments, pathToRoot, resolveRelative } from "../../util/path"
+import { joinSegments, pathToRoot } from "../../util/path"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "../types"
-import { dailyLogs } from "./journal"
-import { GOALS_SLUG, computeProgression, findGoalsFile, loadActivityMap } from "./metrics"
 
 type SocialLink = {
   label: string
@@ -60,35 +58,14 @@ export default ((opts: Options = {}) => {
   const avatar = opts.avatar ?? "static/avatar.jpg"
   const socials = opts.socials ?? []
 
-  const BrandLogo: QuartzComponent = ({ fileData, allFiles }: QuartzComponentProps) => {
+  const BrandLogo: QuartzComponent = ({ fileData }: QuartzComponentProps) => {
     const baseDir = pathToRoot(fileData.slug!)
-    const goalsFile = findGoalsFile(allFiles)
-    const prog = computeProgression(allFiles, dailyLogs(allFiles), goalsFile, loadActivityMap())
-    const avatarSrc = joinSegments(baseDir, prog.currentTier.image ?? avatar)
-    const goalsHref = resolveRelative(fileData.slug!, GOALS_SLUG as FullSlug)
-    const tierTip = prog.nextTier
-      ? `${prog.currentTier.roman} · ${prog.currentTier.zh}（${prog.xp} XP），距 ${prog.nextTier.roman} · ${prog.nextTier.zh} 还差 ${prog.xpToNext} XP`
-      : `${prog.currentTier.roman} · ${prog.currentTier.zh}（${prog.xp} XP · 最高段位）`
-
+    const avatarSrc = joinSegments(baseDir, avatar)
     return (
       <div class="brand-logo">
         <a href={baseDir} aria-label={bio ? `${title} — ${bio}` : title}>
-          <img
-            class="brand-avatar is-tier-token"
-            src={avatarSrc}
-            alt={`${title} · ${prog.currentTier.en}`}
-            width="92"
-            height="92"
-          />
+          <img class="brand-avatar" src={avatarSrc} alt={title} width="80" height="80" />
           <span class="brand-name">{title}</span>
-        </a>
-        <a class="brand-tier-pill" href={goalsHref} title={tierTip}>
-          <span class="brand-tier-roman">{prog.currentTier.roman}</span>
-          <span class="brand-tier-label">{prog.currentTier.zh}</span>
-          <span class="brand-tier-xp">{prog.xp} XP</span>
-          <span class="brand-tier-bar" aria-hidden="true">
-            <i style={`width: ${prog.progressPercent}%`}></i>
-          </span>
         </a>
         {bio && <p class="brand-bio">{bio}</p>}
         {socials.length > 0 && (
