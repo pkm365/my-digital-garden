@@ -1,6 +1,5 @@
 filters:
   and:
-    - file.inFolder("becoming")
     - type == "log"
 properties:
   file.name:
