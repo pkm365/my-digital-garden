@@ -392,6 +392,42 @@ summary:focus-visible {
   font-family: var(--codeFont) !important;
 }
 
+/* ---------- The Becoming Blueprint (Scoped Swiss Editorial + Quiet Philosophy) ---------- */
+body[data-slug="becoming/blueprint.excalidraw"] {
+  .center > .excalidraw-page {
+    aspect-ratio: 1680 / 1188;
+    height: auto;
+    min-height: 460px;
+    background: #f5f3ee !important;
+    border-color: #d8d5cd !important;
+    box-shadow: 0 6px 24px rgba(32, 33, 31, 0.05);
+  }
+
+  .excalidraw-container {
+    background: #f5f3ee !important;
+  }
+
+  .excalidraw-container svg text[font-family*="Virgil"] {
+    font-family: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", "Noto Serif SC", "Songti SC", Georgia, serif !important;
+    font-weight: 600;
+  }
+
+  .excalidraw-container svg text[font-family*="Helvetica"] {
+    font-family: "Inter", "IBM Plex Sans", "PingFang SC", "Hiragino Sans GB", sans-serif !important;
+  }
+
+  .excalidraw-container svg text[font-family*="Cascadia"] {
+    font-family: "IBM Plex Mono", monospace !important;
+    letter-spacing: 0.04em;
+  }
+
+  @media all and #{$mobile} {
+    .center > .excalidraw-page {
+      min-height: 240px;
+    }
+  }
+}
+
 /* ---------- Right sidebar ---------- */
 .right.sidebar {
   .toc-content a,
@@ -423,6 +459,9 @@ summary:focus-visible {
   border-radius: 10px;
   padding: 0.75rem 0.8rem;
   font-family: var(--being-sans);
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
 }
 
 .being-minical-head {

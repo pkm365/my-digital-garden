@@ -29,7 +29,8 @@ if (excalidrawPageType) {
 const { defaults, byPageType } = await loadQuartzLayout()
 const links = [
   { title: "首页", slug: "index" },
-  { title: "目标与指标", slug: "becoming/goals" },
+  { title: "蓝图", slug: "becoming/blueprint.excalidraw" },
+  { title: "仪表盘", slug: "becoming/goals" },
   { title: "每日记录", slug: "becoming/daily-log.base" },
   { title: "实验", slug: "becoming/experiments.base" },
 ]

@@ -1,7 +1,7 @@
 ---
-title: 目标与指标
+title: 仪表盘
 enableToc: false
-description: Jarry Feng 2027—2031 五年个人作品计划：思想指纹、核心观点、五年资产账本与日常监控指标。
+description: Jarry Feng 2027—2031 个人经营仪表盘（Dashboard）：五年资产账本与近 30 天日常监控。
 north_star:
   positioning: Jarry Feng ｜ 制造业的下一种工作方式 —— 20 年制造业实践，探索精益、数字化与 AI 如何共同改变工厂。
   avoid: 帮助制造企业避免在数字化和 AI 的浪潮中，投入越来越多的资源，却没有真正改善自己的经营能力。
@@ -66,5 +66,3 @@ habits:
     label: 运动与体能
     note: "每日记录 frontmatter 写入 exercise: true"
 ---
-
-![[思想指纹.excalidraw]]
