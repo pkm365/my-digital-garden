@@ -145,11 +145,77 @@ summary:focus-visible {
     object-fit: cover;
     border: 1px solid var(--lightgray);
     box-shadow: 0 2px 10px rgba(18, 26, 38, 0.1);
-    transition: border-color 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.2s ease;
+
+    &.is-tier-token {
+      width: 92px;
+      height: 92px;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      filter: drop-shadow(0 4px 10px rgba(18, 26, 38, 0.18));
+    }
   }
 
   a:hover .brand-avatar {
     border-color: var(--secondary);
+
+    &.is-tier-token {
+      transform: scale(1.03);
+    }
+  }
+
+  .brand-tier-pill {
+    display: inline-flex;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    margin-top: 0.45rem;
+    padding: 0.22rem 0.55rem;
+    border: 1px solid var(--lightgray);
+    border-radius: 999px;
+    background: var(--being-surface);
+    font-family: var(--codeFont);
+    font-size: 0.72rem;
+    color: var(--being-muted);
+    transition: border-color 0.15s ease;
+
+    &:hover {
+      border-color: var(--secondary);
+      color: var(--secondary);
+    }
+  }
+
+  .brand-tier-roman {
+    font-family: var(--being-serif);
+    font-weight: 700;
+    color: var(--being-accent, #c0412b);
+  }
+
+  .brand-tier-label {
+    font-family: var(--being-sans);
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .brand-tier-xp {
+    opacity: 0.85;
+  }
+
+  .brand-tier-bar {
+    display: inline-block;
+    width: 34px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--lightgray);
+    overflow: hidden;
+
+    i {
+      display: block;
+      height: 100%;
+      background: var(--being-accent, #c0412b);
+      border-radius: 999px;
+    }
   }
 
   .brand-name {
@@ -426,6 +492,156 @@ body[data-slug="becoming/blueprint.excalidraw"] {
       min-height: 240px;
     }
   }
+}
+
+/* ---------- Gamification: Lucid Being 8-Tier Progression ---------- */
+.goals-progression {
+  background: var(--being-surface);
+  border: 1px solid var(--lightgray);
+  border-radius: 10px;
+  padding: 1.25rem 1.35rem;
+}
+
+.tier-hero {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin: 0.75rem 0 1.25rem;
+
+  @media all and #{$mobile} {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+}
+
+.tier-hero-token {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+  margin: 0 !important;
+  filter: drop-shadow(0 6px 14px rgba(18, 26, 38, 0.2));
+
+  @media all and #{$mobile} {
+    width: 84px;
+    height: 84px;
+  }
+}
+
+.tier-hero-info {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+.tier-hero-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+
+  strong {
+    font-family: var(--being-serif);
+    font-size: 1.35rem;
+    color: var(--dark);
+  }
+}
+
+.tier-hero-sub {
+  font-size: 0.85rem;
+  color: var(--being-muted);
+}
+
+.tier-hero-xp-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--codeFont);
+  font-size: 0.8rem;
+  color: var(--being-muted);
+  margin-bottom: 0.45rem;
+}
+
+.tier-xp-now b {
+  font-size: 1rem;
+  color: var(--being-accent, #c0412b);
+}
+
+.tier-bar span {
+  background: var(--being-accent, #c0412b) !important;
+}
+
+.tier-breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  margin-top: 0.6rem;
+  font-family: var(--codeFont);
+  font-size: 0.74rem;
+  color: var(--being-muted);
+}
+
+.tier-gallery {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--lightgray);
+
+  @media all and #{$mobile} {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.65rem 0.45rem;
+  }
+}
+
+.tier-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.45rem 0.2rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+
+  img {
+    width: 52px;
+    height: 52px;
+    margin: 0 !important;
+    object-fit: contain;
+  }
+
+  &.is-locked {
+    img {
+      filter: grayscale(100%) opacity(0.32);
+    }
+
+    .tier-badge-name,
+    .tier-badge-xp {
+      opacity: 0.48;
+    }
+  }
+
+  &.is-current {
+    border-color: var(--being-accent, #c0412b);
+    background: rgba(192, 65, 43, 0.06);
+  }
+}
+
+.tier-badge-name {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--dark);
+  white-space: nowrap;
+}
+
+.tier-badge-xp {
+  font-family: var(--codeFont);
+  font-size: 0.65rem;
+  color: var(--being-muted);
 }
 
 /* ---------- Right sidebar ---------- */
@@ -2159,8 +2375,14 @@ li.section-li {
     }
 
     .brand-bio,
-    .brand-socials {
+    .brand-socials,
+    .brand-tier-pill {
       display: none;
+    }
+
+    .brand-avatar.is-tier-token {
+      width: 44px;
+      height: 44px;
     }
   }
 

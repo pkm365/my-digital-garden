@@ -212,6 +212,121 @@ function hasKind(file: QuartzPluginData, target: string): boolean {
   return kind === target
 }
 
+export type TierDef = {
+  level: number
+  roman: string
+  en: string
+  zh: string
+  minXp: number
+  image: string
+  tagline: string
+}
+
+export const TIERS: TierDef[] = [
+  { level: 1, roman: "I", en: "Bronze", zh: "青铜", minXp: 0, image: "static/tiers/01-bronze.webp", tagline: "启程 · 记录第一天" },
+  { level: 2, roman: "II", en: "Silver", zh: "白银", minXp: 300, image: "static/tiers/02-silver.webp", tagline: "起势 · 建立日更节奏" },
+  { level: 3, roman: "III", en: "Gold", zh: "黄金", minXp: 1000, image: "static/tiers/03-gold.webp", tagline: "破局 · 90 天实验成型" },
+  { level: 4, roman: "IV", en: "Platinum", zh: "铂金", minXp: 2500, image: "static/tiers/04-platinum.webp", tagline: "深耕 · 第一年复利显现" },
+  { level: 5, roman: "V", en: "Diamond", zh: "钻石", minXp: 6000, image: "static/tiers/05-diamond.webp", tagline: "立言 · 思想体系成林" },
+  { level: 6, roman: "VI", en: "Obsidian", zh: "黑曜", minXp: 12000, image: "static/tiers/06-obsidian.webp", tagline: "筑器 · 作品与原型成势" },
+  { level: 7, roman: "VII", en: "Celestial", zh: "天穹", minXp: 22000, image: "static/tiers/07-celestial.webp", tagline: "跨越 · 独立影响力稳固" },
+  { level: 8, roman: "VIII", en: "Eternity", zh: "永恒", minXp: 36000, image: "static/tiers/08-eternity.webp", tagline: "大成 · 五年作品圆满" },
+]
+
+export type Progression = {
+  xp: number
+  currentTier: TierDef
+  nextTier?: TierDef
+  progressPercent: number
+  xpToNext: number
+  breakdown: {
+    logs: number
+    writing: number
+    build: number
+    exercise: number
+    assets: number
+  }
+}
+
+const ASSET_XP: Record<string, number> = {
+  articles: 60,
+  demos: 120,
+  cases: 200,
+  methods: 500,
+  products: 1500,
+}
+
+/** Compute gamified XP & 8-tier progression from all real logs, synced activity, and 5-year assets. */
+export function computeProgression(
+  allFiles: QuartzPluginData[],
+  logs: Log[],
+  goalsFile?: QuartzPluginData,
+  activityMap?: ActivityMap,
+): Progression {
+  const activity = activityMap ?? {}
+  const logDates = new Set<string>()
+  const writingDates = new Set<string>()
+  const buildDates = new Set<string>()
+  const exerciseDates = new Set<string>()
+
+  for (const log of logs) {
+    logDates.add(log.date)
+    const fm = (log.file.frontmatter ?? {}) as Record<string, unknown>
+    if (isTruthyMetric(fm.writing)) writingDates.add(log.date)
+    if (isTruthyMetric(fm.build)) buildDates.add(log.date)
+    if (isTruthyMetric(fm.exercise)) exerciseDates.add(log.date)
+  }
+
+  for (const [date, day] of Object.entries(activity)) {
+    if (isTruthyMetric(day.writing)) writingDates.add(date)
+    if (isTruthyMetric(day.build)) buildDates.add(date)
+    if (isTruthyMetric(day.exercise)) exerciseDates.add(date)
+  }
+
+  for (const file of allFiles) {
+    if ((file as { unlisted?: boolean }).unlisted === true) continue
+    const iso = extractFileIsoDate(file)
+    if (!iso) continue
+    if (hasKind(file, "article")) writingDates.add(iso)
+    if (hasKind(file, "demo") || file.frontmatter?.type === "experiment") buildDates.add(iso)
+  }
+
+  const ledger = computeGoalLedger(allFiles, goalsFile)
+  let assetsXp = 0
+  for (const item of ledger) {
+    assetsXp += item.current * (ASSET_XP[item.id] ?? 60)
+  }
+
+  const breakdown = {
+    logs: logDates.size * 10,
+    writing: writingDates.size * 15,
+    build: buildDates.size * 20,
+    exercise: exerciseDates.size * 10,
+    assets: assetsXp,
+  }
+  const xp =
+    breakdown.logs + breakdown.writing + breakdown.build + breakdown.exercise + breakdown.assets
+
+  let currentIdx = 0
+  for (let i = 0; i < TIERS.length; i++) {
+    if (xp >= TIERS[i].minXp) currentIdx = i
+  }
+  const currentTier = TIERS[currentIdx]
+  const nextTier = TIERS[currentIdx + 1]
+  const xpToNext = nextTier ? Math.max(0, nextTier.minXp - xp) : 0
+  const progressPercent = nextTier
+    ? Math.min(
+        100,
+        Math.max(
+          0,
+          Math.round(((xp - currentTier.minXp) / (nextTier.minXp - currentTier.minXp)) * 100),
+        ),
+      )
+    : 100
+
+  return { xp, currentTier, nextTier, progressPercent, xpToNext, breakdown }
+}
+
 /** Build a rolling N-day habit matrix ending on `anchorIso` (defaults to latest log or experiment start). */
 export function computeHabitMatrix(
   logs: Log[],
