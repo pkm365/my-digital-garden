@@ -38,7 +38,6 @@ const columnGroups = [
   {
     heading: "专栏",
     links: [
-      { title: "工厂里的思考", slug: "columns/factory" },
       { title: "拆解数字化", slug: "columns/digitalization" },
       { title: "AI 进工厂", slug: "columns/ai-factory" },
       { title: "可嘉看世界", slug: "columns/world" },
