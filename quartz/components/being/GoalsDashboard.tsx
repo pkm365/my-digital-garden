@@ -41,9 +41,13 @@ const GoalsDashboard: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
   const spark = (values: (number | undefined)[], w = 260, h = 36) => {
     const nums = values.filter((v): v is number => v !== undefined)
     if (nums.length < 2) return null
-    const min = Math.min(...nums)
-    const max = Math.max(...nums)
-    const span = max - min || 1
+    // pad the domain so a two-point series does not exaggerate into a cliff
+    const rawMin = Math.min(...nums)
+    const rawMax = Math.max(...nums)
+    const pad = (rawMax - rawMin) * 0.6 || Math.abs(rawMax) * 0.05 || 1
+    const min = rawMin - pad
+    const max = rawMax + pad
+    const span = max - min
     const pts = values
       .map((v, i) =>
         v === undefined
@@ -54,7 +58,7 @@ const GoalsDashboard: QuartzComponent = ({ fileData, allFiles }: QuartzComponent
       .join(" ")
     return (
       <svg class="health-spark" viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true">
-        <polyline points={pts} fill="none" stroke="currentColor" stroke-width="1.6" />
+        <polyline points={pts} fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke" />
       </svg>
     )
   }
