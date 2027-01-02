@@ -1,52 +1,6 @@
 {
-  "2026-12-03": {
-    "writing": true,
-    "writingWords": 4754
-  },
-  "2026-12-05": {
-    "writing": true,
-    "writingWords": 11045
-  },
-  "2026-12-13": {
-    "writing": true,
-    "writingWords": 21769
-  },
-  "2026-12-14": {
-    "writing": true,
-    "writingWords": 50454
-  },
-  "2026-12-15": {
-    "writing": true,
-    "writingWords": 2174
-  },
-  "2026-12-17": {
-    "writing": true,
-    "writingWords": 41742
-  },
-  "2026-12-23": {
-    "writing": true,
-    "writingWords": 1824
-  },
-  "2026-12-28": {
-    "writing": true,
-    "writingWords": 2919
-  },
-  "2026-12-29": {
-    "writing": true,
-    "writingWords": 2359
-  },
-  "2026-12-30": {
-    "build": true,
-    "githubCommits": 2
-  },
-  "2026-12-31": {
-    "writing": true,
-    "writingWords": 6473
-  },
   "2027-01-01": {
-    "writing": true,
-    "writingWords": 1723,
     "build": true,
-    "githubCommits": 12
+    "githubCommits": 16
   }
 }

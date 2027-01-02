@@ -138,38 +138,32 @@ function collectGitHubBuild() {
   return commitsByDate
 }
 
+const START_DATE = "2027-01-01"
+
 function main() {
   const activity = loadExisting()
   const cutoffIso = localIsoDate(new Date(Date.now() - WINDOW_DAYS * 86_400_000))
 
-  // Refresh recent window build/writing flags cleanly while preserving older history & exercise flags
+  // Remove any pre-experiment (pre-2027) or unverified folder-scan writing entries;
+  // `writing` is strictly driven by published `kind: article` notes or explicit `writing: true` in daily logs.
   for (const date of Object.keys(activity)) {
-    if (date >= cutoffIso) {
+    delete activity[date].writing
+    delete activity[date].writingWords
+    if (date < START_DATE || date >= cutoffIso) {
       delete activity[date].build
       delete activity[date].githubCommits
-      delete activity[date].writing
-      delete activity[date].writingWords
-      if (Object.keys(activity[date]).length === 0) delete activity[date]
     }
+    if (Object.keys(activity[date]).length === 0) delete activity[date]
   }
 
-  const writingByDate = collectObsidianWriting()
   const githubByDate = collectGitHubBuild()
 
-  const allDates = new Set([...Object.keys(writingByDate), ...Object.keys(githubByDate)])
-  for (const date of allDates) {
+  for (const [date, count] of Object.entries(githubByDate)) {
+    if (date < START_DATE || count <= 0) continue
     const cur = activity[date] || {}
-    if (writingByDate[date] >= MIN_WRITING_UNITS) {
-      cur.writing = true
-      cur.writingWords = writingByDate[date]
-    }
-    if (githubByDate[date] > 0) {
-      cur.build = true
-      cur.githubCommits = githubByDate[date]
-    }
-    if (Object.keys(cur).length > 0) {
-      activity[date] = cur
-    }
+    cur.build = true
+    cur.githubCommits = count
+    activity[date] = cur
   }
 
   const sorted = Object.fromEntries(
